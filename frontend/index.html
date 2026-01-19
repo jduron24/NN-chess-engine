@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess vs AlphaZero</title>
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>♔ Chess vs AlphaZero ♚</h1>
+            <div class="status-bar" id="statusBar">
+                <span id="gameStatus">Starting game...</span>
+            </div>
+        </header>
+
+        <div class="game-area">
+            <div class="board-container">
+                <div id="board"></div>
+                <div class="board-controls">
+                    <button id="newGameBtn" class="btn btn-primary">New Game</button>
+                    <button id="undoBtn" class="btn btn-secondary" disabled>Undo (Coming Soon)</button>
+                    <div class="player-info">
+                        <div class="player white">
+                            <span class="player-label">You (White)</span>
+                            <span class="player-indicator" id="whiteIndicator"></span>
+                        </div>
+                        <div class="player black">
+                            <span class="player-label">AI (Black)</span>
+                            <span class="player-indicator" id="blackIndicator"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="panel">
+                    <h3>Game Info</h3>
+                    <div class="info-item">
+                        <label>Status:</label>
+                        <span id="statusText">-</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Turn:</label>
+                        <span id="turnText">-</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Moves:</label>
+                        <span id="moveCount">0</span>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Move History</h3>
+                    <div id="moveHistory" class="move-history">
+                        <p class="empty">No moves yet</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Settings</h3>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="autoMoveCheck" checked>
+                            Auto-play AI moves
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="showLegalMoves" checked>
+                            Highlight legal moves
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="spinner"></div>
+            <p>AI is thinking...</p>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
