@@ -163,25 +163,26 @@ def merge_training_data(chess_data_dir, worker_id, new_data):
         # Load existing data
         existing_data = []
         if os.path.exists(main_data_path):
-            if HAS_FCNTL:
-                with open(main_data_path, 'rb') as f:
-                    try:
-                        fcntl.flock(f, fcntl.LOCK_EX)  # Exclusive lock for writing
+            try:
+                if HAS_FCNTL:
+                    with open(main_data_path, 'rb') as f:
+                        try:
+                            fcntl.flock(f, fcntl.LOCK_EX)  # Exclusive lock for writing
+                            existing_data = pickle.load(f)
+                            fcntl.flock(f, fcntl.LOCK_UN)
+                        except BlockingIOError:
+                            # If locked, wait and retry
+                            time.sleep(0.5)
+                            with open(main_data_path, 'rb') as f2:
+                                fcntl.flock(f2, fcntl.LOCK_EX)
+                                existing_data = pickle.load(f2)
+                                fcntl.flock(f2, fcntl.LOCK_UN)
+                else:
+                    with open(main_data_path, 'rb') as f:
                         existing_data = pickle.load(f)
-                        fcntl.flock(f, fcntl.LOCK_UN)
-                    except BlockingIOError:
-                        # If locked, wait and retry
-                        time.sleep(0.5)
-                        with open(main_data_path, 'rb') as f2:
-                            fcntl.flock(f2, fcntl.LOCK_EX)
-                            existing_data = pickle.load(f2)
-                            fcntl.flock(f2, fcntl.LOCK_UN)
-            else:
-                with open(main_data_path, 'rb') as f:
-                    existing_data = pickle.load(f)
-        except Exception as e:
-            print(f"[Worker {worker_id}] ⚠️  Error loading existing data: {e}")
-            existing_data = []
+            except Exception as e:
+                print(f"[Worker {worker_id}] ⚠️  Error loading existing data: {e}, starting fresh")
+                existing_data = []
         
         # Merge new data
         existing_data.extend(new_data)
