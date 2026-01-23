@@ -22,8 +22,10 @@ def main():
     """Main training function - trains continuously until interrupted."""
     global interrupt_flag
     
-    model_path = "alphazero_model.pkl"
-    data_path = "training_data.pkl"
+    # Use CHESSDATA directory for model and training data
+    chess_data_dir = "/home/jonathanduron/NN-chess-engine/backend/CHESSDATA"
+    model_path = os.path.join(chess_data_dir, "alphazero_model.pkl")
+    data_path = os.path.join(chess_data_dir, "training_data.pkl")
     
     # Register signal handler for graceful exit
     signal.signal(signal.SIGINT, signal_handler)

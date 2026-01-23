@@ -22,7 +22,8 @@ class GameManager:
         
         # Set default model path
         if model_path is None:
-            model_path = os.path.join(backend_path, "alphazero_model.pkl")
+            chess_data_dir = "/Volumes/CHESSDATA"
+            model_path = os.path.join(chess_data_dir, "alphazero_model.pkl")
         
         # Load trained model
         if os.path.exists(model_path):

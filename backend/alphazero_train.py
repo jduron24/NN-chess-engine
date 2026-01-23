@@ -254,8 +254,10 @@ class AlphaZeroTrainer:
 
 def main():
     """Main training function - trains one game at a time."""
-    model_path = "alphazero_model.pkl"
-    data_path = "training_data.pkl"
+    # Use /Volumes/CHESSDATA/ for model and training data
+    chess_data_dir = "/Volumes/CHESSDATA"
+    model_path = os.path.join(chess_data_dir, "alphazero_model.pkl")
+    data_path = os.path.join(chess_data_dir, "training_data.pkl")
     
     # Initialize network
     network = AlphaZeroNet(
